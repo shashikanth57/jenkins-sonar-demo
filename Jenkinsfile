@@ -25,7 +25,7 @@ pipeline {
                     sh '''
                         /opt/homebrew/bin/mvn clean verify \
                         org.sonarsource.scanner.maven:sonar-maven-plugin:5.5.0.6356:sonar \
-                        -Dsonar.projectKey=jenkins-sonar-demo
+                        -Dsonar.projectKey=Jenkins-Sonar-Demo
                     '''
                 }
             }
