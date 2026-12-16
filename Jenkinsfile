@@ -1,10 +1,11 @@
+
 pipeline {
     agent any
 
     stages {
         stage('Checkout') {
             steps {
-                echo 'Source code is available from GitHub'
+                echo 'Code checked out from GitHub'
             }
         }
 
@@ -15,9 +16,14 @@ pipeline {
             }
         }
 
-        stage('Success') {
+        stage('SonarQube Analysis') {
             steps {
-                echo 'Build completed successfully!'
+                withSonarQubeEnv('SonarQube') {
+                    sh '''
+                    /opt/homebrew/bin/mvn sonar:sonar \
+                    -Dsonar.projectKey=jenkins-sonar-demo
+                    '''
+                }
             }
         }
     }
