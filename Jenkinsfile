@@ -11,7 +11,7 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Building Java project...'
-                sh 'mvn clean package'
+                sh '/opt/homebrew/bin/mvn clean package'
             }
         }
 
